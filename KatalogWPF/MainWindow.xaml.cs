@@ -59,6 +59,36 @@ namespace KatalogWPF
         }
         private void DodajProduktButton_Click(object sender, RoutedEventArgs e)
         {
+            Produkt produkt;
+
+            if (TypProduktuComboBox.SelectedIndex == 0)
+            {
+                produkt = new Podzespol();
+            }
+            else if (TypProduktuComboBox.SelectedIndex == 1)
+            {
+                produkt = new Akcesorium();
+            }
+            else if (TypProduktuComboBox.SelectedIndex == 2)
+            {
+                produkt = new Usluga();
+            }
+            else
+            {
+                MessageBox.Show("Wybierz typ produktu!");
+                return;
+            }
+
+            produkt.Nazwa = NowaNazwaTextBox.Text;
+            produkt.Cena = double.Parse(NowaCenaTextBox.Text);
+            produkt.Ilosc = int.Parse(NowaIloscTextBox.Text);
+            produkt.Kategoria = NowaKategoriaComboBox.Text;
+
+            produkty.Add(produkt);
+            ProduktyListBox.Items.Refresh();
+
+            LiczbaProduktowTextBlock.Text = produkty.Count.ToString();
+            WartoscProduktowTextBlock.Text = produkty.Sum(p => p.Cena * p.Ilosc).ToString("F2") + "zł";
         }
     }
 }
