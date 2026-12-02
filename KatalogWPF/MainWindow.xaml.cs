@@ -37,5 +37,16 @@ namespace KatalogWPF
         //    DockPanelDemo dockPanelDemo = new DockPanelDemo();
         //    dockPanelDemo.Show();
         //}
+        private void ProduktyListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (ProduktyListBox.SelectedItem is Produkt produkt)
+            {
+                NazwaTextBox.Text = produkt.Nazwa;
+                CenaTextBox.Text = produkt.Cena.ToString("F2");
+            }
+        }
+        private void DodajProduktButton_Click(object sender, RoutedEventArgs e)
+        {
+        }
     }
 }
