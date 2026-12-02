@@ -74,7 +74,9 @@ namespace KatalogProduktow
                 }
             }
         }
-
+        public bool Promocja { get; set; }
+        public DateTime? DataDostawy { get; set; }
+        public string SposobDostawy { get; set; } = "";
         public string OpisProduktu => Opis();
 
         public event PropertyChangedEventHandler? PropertyChanged;

@@ -43,6 +43,18 @@ namespace KatalogWPF
             {
                 NazwaTextBox.Text = produkt.Nazwa;
                 CenaTextBox.Text = produkt.Cena.ToString("F2");
+                DostawaKurierRadioButton.IsChecked = produkt.SposobDostawy == "Kurier";
+                DostawaPocztaRadioButton.IsChecked = produkt.SposobDostawy == "Poczta";
+
+                if (produkt is Akcesorium akcesorium)
+                {
+                    KolorStackPanel.Visibility = Visibility.Visible;
+                    KolorTextBox.Text = akcesorium.Kolor;
+                }
+                else
+                {
+                    KolorStackPanel.Visibility = Visibility.Collapsed;
+                }
             }
         }
         private void DodajProduktButton_Click(object sender, RoutedEventArgs e)
