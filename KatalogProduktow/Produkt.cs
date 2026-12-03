@@ -16,6 +16,7 @@ namespace KatalogProduktow
             {
                 nazwa = value;
                 Zmiana(nameof(Nazwa));
+                Zmiana(nameof(OpisProduktu));
             }
         }
 
@@ -28,6 +29,7 @@ namespace KatalogProduktow
                 cena = value;
                 Zmiana(nameof(Cena));
                 Zmiana(nameof(WartoscMagazynu));
+                Zmiana(nameof(OpisProduktu));
             }
         }
 
@@ -39,6 +41,7 @@ namespace KatalogProduktow
             {
                 kategoria = value;
                 Zmiana(nameof(Kategoria));
+                Zmiana(nameof(OpisProduktu));
             }
         }
 
@@ -52,6 +55,7 @@ namespace KatalogProduktow
                 Zmiana(nameof(Ilosc));
                 Zmiana(nameof(Status));
                 Zmiana(nameof(WartoscMagazynu));
+                Zmiana(nameof(OpisProduktu));
             }
         }
 
