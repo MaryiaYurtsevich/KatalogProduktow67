@@ -99,5 +99,19 @@ namespace KatalogWPF
             LiczbaProduktowTextBlock.Text = produkty.Count.ToString();
             WartoscProduktowTextBlock.Text = produkty.Sum(p => p.Cena * p.Ilosc).ToString("F2") + "zł";
         }
+        private void TypProduktuComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            NowyProducentStackPanel.Visibility = Visibility.Collapsed;
+            NowyKolorStackPanel.Visibility = Visibility.Collapsed;
+
+            if (TypProduktuComboBox.SelectedIndex == 0)
+            {
+                NowyProducentStackPanel.Visibility = Visibility.Visible;
+            }
+            else if (TypProduktuComboBox.SelectedIndex == 1)
+            {
+                NowyKolorStackPanel.Visibility = Visibility.Visible;
+            }
+        }
     }
 }

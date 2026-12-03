@@ -131,7 +131,7 @@
 
                 <TextBlock Text="Typ produktu:" FontSize="12"/>
 
-                <ComboBox x:Name="TypProduktuComboBox">
+                <ComboBox x:Name="TypProduktuComboBox"  SelectionChanged="TypProduktuComboBox_SelectionChanged">
                     <ComboBoxItem Content="Podzespół"/>
                     <ComboBoxItem Content="Akcesorium"/>
                     <ComboBoxItem Content="Usługa"/>
@@ -154,7 +154,18 @@
                     <ComboBoxItem Content="Jedzenie"/>
                     <ComboBoxItem Content="Usługi"/>
                 </ComboBox>
+                
+                <StackPanel x:Name="NowyProducentStackPanel"
+            Visibility="Collapsed">
+                    <TextBlock Text="Producent:"/>
+                    <TextBox x:Name="NowyProducentTextBox"/>
+                </StackPanel>
 
+                <StackPanel x:Name="NowyKolorStackPanel"
+            Visibility="Collapsed">
+                    <TextBlock Text="Kolor:"/>
+                    <TextBox x:Name="NowyKolorTextBox"/>
+                </StackPanel>
                 <Button x:Name="DodajProduktButton"
                         Content="Dodaj produkt"
                         Margin="0,10,0,0"
