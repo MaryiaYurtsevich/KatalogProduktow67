@@ -55,6 +55,15 @@ namespace KatalogWPF
                 {
                     KolorStackPanel.Visibility = Visibility.Collapsed;
                 }
+                if (produkt is Podzespol podzespol)
+                {
+                    ProducentStackPanel.Visibility = Visibility.Visible;
+                    ProducentTextBox.Text = podzespol.Producent;
+                }
+                else
+                {
+                    ProducentStackPanel.Visibility = Visibility.Collapsed;
+                }
             }
         }
         private void DodajProduktButton_Click(object sender, RoutedEventArgs e)

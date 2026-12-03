@@ -106,7 +106,12 @@
                         <TextBox x:Name="KolorTextBox"/>
 
                     </StackPanel>
-
+                    <StackPanel
+                        x:Name="ProducentStackPanel"
+                        Visibility="Collapsed">
+                        <TextBlock Text="Producent:" FontSize="12"/>
+                        <TextBox x:Name="ProducentTextBox"/>
+                    </StackPanel>
                     <!-- Wartości tylko do odczytu -->
 
                     <TextBlock Text="{Binding WartoscMagazynu, StringFormat=Wartość magazynu: {0:F2}zł}"
