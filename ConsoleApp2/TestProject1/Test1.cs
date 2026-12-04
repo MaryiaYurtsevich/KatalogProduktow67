@@ -57,6 +57,18 @@ namespace TestProject1
             // Assert
             Assert.IsFalse(isCenaDodatnia, "Cena produktu powinna być nieujemna.");
         }
+
+        [TestMethod]
+        public void Produkt_IloscUjemna()
+        {
+            var produkt = PrzygotujProdukt();
+
+            var ex = Assert.ThrowsExactly<ArgumentException>(
+                () => produkt.Ilosc = -1);
+
+            StringAssert.Contains(ex.Message, "Ilość nie może być ujemna.");
+        }
+
         [TestMethod]
         public void PoliczWszystkieProdukty()
         {
@@ -83,6 +95,38 @@ namespace TestProject1
             }
             // Assert czy ilość produktów z ceną jest większą od zera równa całkowitej liczbie produktów
             Assert.AreEqual(produkty.Count, licznik, "Wszystkie produkty powinny mieć cenę większą od 0.");
+        }
+
+        List<Produkt> PrzygotujStalaListe()
+        {
+            return new List<Produkt>
+    {
+        new Produkt { Nazwa = "Produkt1", Cena = 10, Kategoria = "Kategoria1", Ilosc = 5 },
+        new Produkt { Nazwa = "Produkt2", Cena = 20, Kategoria = "Kategoria1", Ilosc = 3 },
+        new Produkt { Nazwa = "Produkt3", Cena = 15, Kategoria = "Kategoria2", Ilosc = 7 },
+        new Produkt { Nazwa = "Produkt4", Cena = 25, Kategoria = "Kategoria2", Ilosc = 2 },
+        new Produkt { Nazwa = "Produkt5", Cena = 30, Kategoria = "Kategoria3", Ilosc = 4 }
+    };
+        }
+
+        [TestMethod]
+        public void ListaMaTrzyKategorie()
+        {
+            var produkty = PrzygotujStalaListe();
+
+            var kategorie = produkty.Select(p => p.Kategoria).Distinct().ToList();
+
+            Assert.AreEqual(3, kategorie.Count);
+        }
+
+        [TestMethod]
+        public void Kategoria1MaDokladnie2Produkty()
+        {
+            var produkty = PrzygotujStalaListe();
+
+            var produktyKategoria1 = produkty.Where(p => p.Kategoria == "Kategoria1").ToList();
+
+            Assert.AreEqual(2, produktyKategoria1.Count);
         }
 
         [TestMethod]
@@ -202,5 +246,30 @@ namespace TestProject1
             Usluga u = new Usluga { Ilosc = 0 };
             Assert.AreEqual("usługa", u.Status);
         }
+        [TestMethod]
+        public void WartoscMagazynuDlaListyMieszanej()
+        {
+            var produkty = new List<Produkt>
+    {
+        new Podzespol { Nazwa = "Procesor", Cena = 100, Ilosc = 5 },
+        new Akcesorium { Nazwa = "Myszka", Cena = 50, Ilosc = 10 },
+        new Usluga { Nazwa = "Instalacja systemu", Cena = 200 }
+    };
+
+            double wartosc = Magazyn.WartoscMagazynu(produkty);
+
+            Assert.AreEqual(1000.0, wartosc);
+        }
+
+        [TestMethod]
+        public void WartoscMagazynuDlaPustejListy()
+        {
+            var produkty = new List<Produkt>();
+
+            double wartosc = Magazyn.WartoscMagazynu(produkty);
+
+            Assert.AreEqual(0.0, wartosc);
+        }
+
     }
 }

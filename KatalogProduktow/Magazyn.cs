@@ -6,7 +6,7 @@ namespace KatalogProduktow
 {
     public class Magazyn
     {
-        public static double wartoscMagazynu(IEnumerable<Produkt> produkty)
+        public static double WartoscMagazynu(IEnumerable<Produkt> produkty)
         {
             //zwroc sume sum wartosci magazynowej wszystkich produktow w magazynie
             return produkty.Sum(p => p.WartoscMagazynu);

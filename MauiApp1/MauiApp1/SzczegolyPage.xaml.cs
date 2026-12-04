@@ -75,6 +75,7 @@ public partial class SzczegolyPage : ContentPage, IQueryAttributable
         if (produkt is not null && baza is not null)
         {
             baza.Remove(produkt);
+            await MagazynPlikowy.ZapiszAsync(baza);
         }
         await Shell.Current.GoToAsync("..");
     }
