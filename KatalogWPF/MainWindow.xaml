@@ -35,7 +35,7 @@
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="{Binding Nazwa}" Width="220"/>
                         <TextBlock Text="{Binding Kategoria}" Width="120"/>
-                        <TextBlock Text="{Binding Cena, StringFormat={}{0:F2}zł}" Width="100"/>
+                        <TextBlock Text="{Binding Cena, StringFormat={}{0:F2} zł}" Width="100"/>
                     </StackPanel>
                 </DataTemplate>
             </ListBox.ItemTemplate>

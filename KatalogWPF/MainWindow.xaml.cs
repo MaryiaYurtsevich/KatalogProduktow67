@@ -72,11 +72,17 @@ namespace KatalogWPF
 
             if (TypProduktuComboBox.SelectedIndex == 0)
             {
-                produkt = new Podzespol();
+                produkt = new Podzespol()
+                {
+                    Producent = NowyProducentTextBox.Text
+                };
             }
             else if (TypProduktuComboBox.SelectedIndex == 1)
             {
-                produkt = new Akcesorium();
+                produkt = new Akcesorium()
+                {
+                    Kolor = NowyKolorTextBox.Text
+                };
             }
             else if (TypProduktuComboBox.SelectedIndex == 2)
             {
@@ -88,9 +94,28 @@ namespace KatalogWPF
                 return;
             }
 
+            if (string.IsNullOrWhiteSpace(NowaNazwaTextBox.Text))
+            {
+                MessageBox.Show("Nazwa produktu nie może być pusta!");
+                return;
+            }
+
             produkt.Nazwa = NowaNazwaTextBox.Text;
-            produkt.Cena = double.Parse(NowaCenaTextBox.Text);
-            produkt.Ilosc = int.Parse(NowaIloscTextBox.Text);
+       
+            if (!double.TryParse(NowaCenaTextBox.Text, out double cena) || cena < 0)
+            {
+                MessageBox.Show("Niepoprawna cena");
+                return;
+            }
+
+            if (!int.TryParse(NowaIloscTextBox.Text, out int ilosc) || ilosc < 0)
+            {
+                MessageBox.Show("Niepoprawna ilość");
+                return;
+            }
+
+            produkt.Cena = cena;
+            produkt.Ilosc = ilosc;
             produkt.Kategoria = NowaKategoriaComboBox.Text;
 
             produkty.Add(produkt);
