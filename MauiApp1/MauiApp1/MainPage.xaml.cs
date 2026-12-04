@@ -8,7 +8,8 @@ public partial class MainPage : ContentPage
     // Stos stron przechowuje strony ktore otwieramy w aplikacji
     // PushAsync otwiera nową strone i dodaje ja na stos
     // PopAsync zamyka obecna strone i wraca do poprzedniej
-    private readonly List<Produkt> bazaProduktow = new();
+    private List<Produkt> bazaProduktow = new();
+    private bool wczytano = false;
     public ObservableCollection<Produkt> widoczneProdukty { get; set; } = new ObservableCollection<Produkt>();
     public ObservableCollection<Produkt> Produkty { get; set; }
     public MainPage()
@@ -57,7 +58,7 @@ public partial class MainPage : ContentPage
     {
         Odswiez();
     }
-    private void DodajProdukt_Clicked(object sender, EventArgs e)
+    private async void DodajProdukt_Clicked(object sender, EventArgs e)
     {
         //odczytujemy wartości z pól tekstowych
         string nazwa = nazwaEntry.Text ?? "";
@@ -76,19 +77,22 @@ public partial class MainPage : ContentPage
             Ilosc = 0 // domyślna ilość
         };
         bazaProduktow.Add(nowyProdukt);
+        await MagazynPlikowy.ZapiszAsync(bazaProduktow);
         Odswiez();
     }
 
 
-    private void UsunProdukt_Clicked(object sender, EventArgs e)
+    private async void UsunProdukt_Clicked(object sender, EventArgs e)
     {
         if (ProductsCollection.SelectedItem is Produkt wybranyProdukt)
         {
             bazaProduktow.Remove(wybranyProdukt);
+            await MagazynPlikowy.ZapiszAsync(bazaProduktow);
         }
-            Odswiez();
-        }
-    
+
+        Odswiez();
+    }
+
 
 
     private void OnSearchButtonClicked(object sender, EventArgs e)
@@ -130,9 +134,25 @@ public partial class MainPage : ContentPage
             await Shell.Current.GoToAsync(nameof(SzczegolyPage), dane);
         }
     }
-    protected override void OnAppearing()
+    protected override async void OnAppearing()
     {
         base.OnAppearing();
+        if (!wczytano)
+        {
+            if (File.Exists(Path.Combine(
+                FileSystem.Current.AppDataDirectory,
+                "bazaProduktow.json")))
+            {
+                bazaProduktow = await MagazynPlikowy.WczytajAsync();
+            }
+            else
+            {
+                await MagazynPlikowy.ZapiszAsync(bazaProduktow);
+            }
+
+            wczytano = true;
+        }
+
         Odswiez();
     }
 

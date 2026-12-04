@@ -59,8 +59,12 @@ public partial class SzczegolyPage : ContentPage, IQueryAttributable
         produkt.Nazwa = NazwaEntry.Text;
         produkt.Cena = cena;
         produkt.Ilosc = ilosc;
+        produkt.Dostepnosc = DostepnoscSwitch.IsToggled;
+
+        await MagazynPlikowy.ZapiszAsync(baza);
         await Shell.Current.GoToAsync("..");
     }
+
     private async void Usun_Clicked(object sender, EventArgs e)
     {
         bool answer = await DisplayAlertAsync("Potwierdzenie", "Czy na pewno chcesz usunąć produkt?", "Tak", "Nie");

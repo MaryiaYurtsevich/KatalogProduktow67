@@ -66,9 +66,10 @@
                     
             <Label x:Name="iloscLabel" Text="Ilość produktów: 0" />
             <CollectionView
-    x:Name="ProductsCollection"
-    ItemsSource="{Binding widoczneProdukty}"
-    SelectionMode="Single">
+                x:Name="ProductsCollection"
+                ItemsSource="{Binding widoczneProdukty}"
+                SelectionMode="Single"
+                 HeightRequest="350">
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <Grid
@@ -76,19 +77,19 @@
                             Padding="10">
 
                             <Label
-                                Text="{Binding Name}"
+                                Text="{Binding Nazwa}"
                                 Grid.Column="0" />
 
                             <Label
-                                Text="{Binding Price, StringFormat='{0:F2} zł'}"
+                                Text="{Binding Cena, StringFormat='{0:F2} zł'}"
                                 Grid.Column="1" />
 
                             <Label
-                                Text="{Binding Quantity}"
+                                Text="{Binding Ilosc}"
                                 Grid.Column="2" />
 
                             <Label
-                                Text="{Binding Category}"
+                                Text="{Binding Kategoria}"
                                 Grid.Column="3" />
 
                         </Grid>
