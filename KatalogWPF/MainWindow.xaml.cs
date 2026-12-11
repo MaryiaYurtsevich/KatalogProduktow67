@@ -9,6 +9,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using KatalogProduktow;
+using System.Collections.ObjectModel;
 
 namespace KatalogWPF
 {
@@ -17,19 +18,19 @@ namespace KatalogWPF
     /// </summary>
     public partial class MainWindow : Window
     {
-        private List<Produkt> produkty;
+        private ObservableCollection<Produkt> produkty;
         public MainWindow()
         {
             InitializeComponent();
-            produkty = new List<Produkt>
+            produkty = new ObservableCollection<Produkt>
             {
                 new Podzespol { Nazwa = "Procesor", Cena = 250.00, Kategoria = "Elektronika", Ilosc = 10 },
                 new Akcesorium { Nazwa = "Myszka", Cena = 50.00, Kategoria = "Elektronika", Ilosc = 15 },
                 new Usluga { Nazwa = "Naprawa komputera", Cena = 150.00, Kategoria = "Usługi", Ilosc = 0 },
             };
             ProduktyListBox.ItemsSource = produkty;
-            LiczbaProduktowTextBlock.Text = produkty.Count.ToString();
-            WartoscProduktowTextBlock.Text = produkty.Sum(p => p.Cena * p.Ilosc).ToString("F2") + "zł";
+            OdswiezPodsumowanie();
+            //NowyRodzajRadioButtonProdukt.IsChecked = true;
         }
         //private void Button_Click(object sender, RoutedEventArgs e)
         //{
@@ -66,43 +67,19 @@ namespace KatalogWPF
                 }
             }
         }
+
         private void DodajProduktButton_Click(object sender, RoutedEventArgs e)
         {
-            Produkt produkt;
+            string nazwa = NowaNazwaTextBox.Text.Trim();
 
-            if (TypProduktuComboBox.SelectedIndex == 0)
+            if (nazwa == "")
             {
-                produkt = new Podzespol()
-                {
-                    Producent = NowyProducentTextBox.Text
-                };
-            }
-            else if (TypProduktuComboBox.SelectedIndex == 1)
-            {
-                produkt = new Akcesorium()
-                {
-                    Kolor = NowyKolorTextBox.Text
-                };
-            }
-            else if (TypProduktuComboBox.SelectedIndex == 2)
-            {
-                produkt = new Usluga();
-            }
-            else
-            {
-                MessageBox.Show("Wybierz typ produktu!");
+                MessageBox.Show("Podaj nazwę produktu.", "Błąd",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(NowaNazwaTextBox.Text))
-            {
-                MessageBox.Show("Nazwa produktu nie może być pusta!");
-                return;
-            }
-
-            produkt.Nazwa = NowaNazwaTextBox.Text;
-       
-            if (!double.TryParse(NowaCenaTextBox.Text, out double cena) || cena < 0)
+            if (!double.TryParse(NowaCenaTextBox.Text, out double cena) || cena <= 0)
             {
                 MessageBox.Show("Niepoprawna cena");
                 return;
@@ -114,26 +91,83 @@ namespace KatalogWPF
                 return;
             }
 
+            if (NowaKategoriaComboBox.SelectedIndex == -1)
+            {
+                MessageBox.Show("Wybierz kategorię!");
+                return;
+            }
+
+            Produkt produkt;
+
+            if (NowyRodzajRadioButtonPodzespol.IsChecked == true)
+            {
+                produkt = new Podzespol()
+                {
+                    Producent = NowyProducentTextBox.Text.Trim()
+                };
+            }
+            else if (NowyRodzajRadioButtonAkcesorium.IsChecked == true)
+            {
+                produkt = new Akcesorium()
+                {
+                    Kolor = NowyKolorTextBox.Text.Trim()
+                };
+            }
+            else if (NowyRodzajRadioButtonUsluga.IsChecked == true)
+            {
+                produkt = new Usluga();
+            }
+            else
+            {
+                produkt = new Produkt();
+            }
+
+            produkt.Nazwa = nazwa;
             produkt.Cena = cena;
             produkt.Ilosc = ilosc;
             produkt.Kategoria = NowaKategoriaComboBox.Text;
 
             produkty.Add(produkt);
-            ProduktyListBox.Items.Refresh();
 
-            LiczbaProduktowTextBlock.Text = produkty.Count.ToString();
-            WartoscProduktowTextBlock.Text = produkty.Sum(p => p.Cena * p.Ilosc).ToString("F2") + "zł";
+            OdswiezPodsumowanie();
+            WyczyscFormularz();
         }
-        private void TypProduktuComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void OdswiezPodsumowanie()
         {
+            LiczbaProduktowTextBlock.Text = produkty.Count.ToString();
+
+            WartoscProduktowTextBlock.Text =
+                produkty.Sum(p => p.Cena * p.Ilosc).ToString("F2") + " zł";
+        }
+        private void WyczyscFormularz()
+        {
+            NowaNazwaTextBox.Text = "";
+            NowaCenaTextBox.Text = "";
+            NowaIloscTextBox.Text = "";
+            NowyKolorTextBox.Text = "";
+            NowyProducentTextBox.Text = "";
+
+            NowaKategoriaComboBox.SelectedIndex = -1;
+            //NowyRodzajRadioButtonProdukt.IsChecked = true;
+            NowaNazwaTextBox.Focus();
+        }
+
+
+        private void RodzajProduktu_Checked(object sender, RoutedEventArgs e)
+        {
+            if (NowyProducentStackPanel == null || NowyKolorStackPanel == null)
+            {
+                return;
+            }
+
             NowyProducentStackPanel.Visibility = Visibility.Collapsed;
             NowyKolorStackPanel.Visibility = Visibility.Collapsed;
 
-            if (TypProduktuComboBox.SelectedIndex == 0)
+            if (NowyRodzajRadioButtonPodzespol.IsChecked == true)
             {
                 NowyProducentStackPanel.Visibility = Visibility.Visible;
             }
-            else if (TypProduktuComboBox.SelectedIndex == 1)
+            else if (NowyRodzajRadioButtonAkcesorium.IsChecked == true)
             {
                 NowyKolorStackPanel.Visibility = Visibility.Visible;
             }

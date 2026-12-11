@@ -68,8 +68,9 @@ public partial class MainPage : ContentPage
             await DisplayAlertAsync("Błąd", "Podaj nazwę produktu!", "OK");
             return;
         }
-        if (!double.TryParse(cenaEntry.Text, out double cena) || cena < 0)
+        if (!double.TryParse(cenaEntry.Text, out double cena) || cena < 1)
         {
+            await DisplayAlertAsync("Błąd", "Podaj poprawną cenę produktu!", "OK");
             return;
         }
         string kategoria = kategoriaPicker.SelectedItem?.ToString() ?? "";

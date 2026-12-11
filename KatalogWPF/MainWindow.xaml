@@ -131,12 +131,26 @@
                            FontWeight="Bold"/>
 
                 <TextBlock Text="Typ produktu:" FontSize="12"/>
+                
+                
+                <RadioButton x:Name="NowyProduktElektronikaRadioButton"
+                             Content="Elektronika"
+                             GroupName="NowyTypProduktu"
+                             Checked="NowyProduktTypRadioButton_Checked"/>
+                <RadioButton x:Name="NowyRodzajRadioButtonPodzespol"
+             Content="Podzespół"
+             GroupName="RodzajProduktu"
+             Checked="RodzajProduktu_Checked"/>
 
-                <ComboBox x:Name="TypProduktuComboBox"  SelectionChanged="TypProduktuComboBox_SelectionChanged">
-                    <ComboBoxItem Content="Podzespół"/>
-                    <ComboBoxItem Content="Akcesorium"/>
-                    <ComboBoxItem Content="Usługa"/>
-                </ComboBox>
+                <RadioButton x:Name="NowyRodzajRadioButtonAkcesorium"
+             Content="Akcesorium"
+             GroupName="RodzajProduktu"
+             Checked="RodzajProduktu_Checked"/>
+
+                <RadioButton x:Name="NowyRodzajRadioButtonUsluga"
+             Content="Usługa"
+             GroupName="RodzajProduktu"
+             Checked="RodzajProduktu_Checked"/>
 
                 <TextBlock Text="Nazwa:"/>
                 <TextBox x:Name="NowaNazwaTextBox"/>
