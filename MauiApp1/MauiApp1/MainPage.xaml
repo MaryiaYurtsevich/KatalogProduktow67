@@ -70,7 +70,13 @@
                 ItemsSource="{Binding widoczneProdukty}"
                 SelectionMode="Single"
                  HeightRequest="350">
-                <CollectionView.ItemTemplate>
+                <CollectionView.EmptyView>
+                    <Label Text="Brak produktów do wyświetlenia" 
+                           HorizontalOptions="Center" 
+                           VerticalOptions="Center" 
+                           TextColor="Gray"/>
+                    </CollectionView.EmptyView>
+                    <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <Grid
                             ColumnDefinitions="2*,*,*,*"

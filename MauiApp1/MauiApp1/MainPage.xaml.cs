@@ -60,8 +60,14 @@ public partial class MainPage : ContentPage
     }
     private async void DodajProdukt_Clicked(object sender, EventArgs e)
     {
+
         //odczytujemy wartości z pól tekstowych
         string nazwa = nazwaEntry.Text ?? "";
+        if (string.IsNullOrWhiteSpace(nazwa))
+        {
+            await DisplayAlertAsync("Błąd", "Podaj nazwę produktu!", "OK");
+            return;
+        }
         if (!double.TryParse(cenaEntry.Text, out double cena) || cena < 0)
         {
             return;
@@ -79,7 +85,9 @@ public partial class MainPage : ContentPage
         bazaProduktow.Add(nowyProdukt);
         await MagazynPlikowy.ZapiszAsync(bazaProduktow);
         Odswiez();
+
     }
+
 
 
     private async void UsunProdukt_Clicked(object sender, EventArgs e)
