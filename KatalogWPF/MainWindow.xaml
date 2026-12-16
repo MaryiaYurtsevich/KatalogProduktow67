@@ -170,14 +170,12 @@
                     <ComboBoxItem Content="Usługi"/>
                 </ComboBox>
                 
-                <StackPanel x:Name="NowyProducentStackPanel"
-            Visibility="Collapsed">
+                <StackPanel x:Name="NowyProducentStackPanel" Visibility="Collapsed">
                     <TextBlock Text="Producent:"/>
                     <TextBox x:Name="NowyProducentTextBox"/>
                 </StackPanel>
 
-                <StackPanel x:Name="NowyKolorStackPanel"
-            Visibility="Collapsed">
+                <StackPanel x:Name="NowyKolorStackPanel"  Visibility="Collapsed">
                     <TextBlock Text="Kolor:"/>
                     <TextBox x:Name="NowyKolorTextBox"/>
                 </StackPanel>
@@ -185,6 +183,10 @@
                         Content="Dodaj produkt"
                         Margin="0,10,0,0"
                         Click="DodajProduktButton_Click"/>
+                <Button x:Name="UsunButton"
+                    Content="Usuń zaznaczony"
+                    Margin="0,10,0,0"
+                    Click="UsunButton_Click"/>
 
             </StackPanel>
         </ScrollViewer>

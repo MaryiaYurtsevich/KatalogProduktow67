@@ -148,7 +148,7 @@ namespace KatalogWPF
             NowyProducentTextBox.Text = "";
 
             NowaKategoriaComboBox.SelectedIndex = -1;
-            //NowyRodzajRadioButtonProdukt.IsChecked = true;
+            NowyRodzajRadioButtonProdukt.IsChecked = true;
             NowaNazwaTextBox.Focus();
         }
 
