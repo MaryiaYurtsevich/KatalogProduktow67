@@ -43,11 +43,6 @@ namespace KatalogWPF
         {
             if (ProduktyListBox.SelectedItem is Produkt produkt)
             {
-                NazwaTextBox.Text = produkt.Nazwa;
-                CenaTextBox.Text = produkt.Cena.ToString("F2");
-                DostawaKurierRadioButton.IsChecked = produkt.SposobDostawy == "Kurier";
-                DostawaPocztaRadioButton.IsChecked = produkt.SposobDostawy == "Poczta";
-
                 if (produkt is Akcesorium akcesorium)
                 {
                     KolorStackPanel.Visibility = Visibility.Visible;
@@ -57,6 +52,7 @@ namespace KatalogWPF
                 {
                     KolorStackPanel.Visibility = Visibility.Collapsed;
                 }
+
                 if (produkt is Podzespol podzespol)
                 {
                     ProducentStackPanel.Visibility = Visibility.Visible;
@@ -67,36 +63,36 @@ namespace KatalogWPF
                     ProducentStackPanel.Visibility = Visibility.Collapsed;
                 }
             }
+            else
+            {
+                KolorTextBox.Clear();
+                ProducentTextBox.Clear();
+
+                KolorStackPanel.Visibility = Visibility.Collapsed;
+                ProducentStackPanel.Visibility = Visibility.Collapsed;
+            }
         }
 
         private void DodajProduktButton_Click(object sender, RoutedEventArgs e)
         {
             string nazwa = NowaNazwaTextBox.Text.Trim();
+            string kategoria = NowaKategoriaComboBox.Text;
 
-            if (nazwa == "")
+            string? blad = WalidatorProduktu.Sprawdz(
+                nazwa,
+                NowaCenaTextBox.Text,
+                NowaIloscTextBox.Text,
+                kategoria);
+
+            if (blad != null)
             {
-                MessageBox.Show("Podaj nazwę produktu.", "Błąd",
+                MessageBox.Show(blad, "Błąd",
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
-            if (!double.TryParse(NowaCenaTextBox.Text, out double cena) || cena <= 0)
-            {
-                MessageBox.Show("Niepoprawna cena");
-                return;
-            }
-
-            if (!int.TryParse(NowaIloscTextBox.Text, out int ilosc) || ilosc < 0)
-            {
-                MessageBox.Show("Niepoprawna ilość");
-                return;
-            }
-
-            if (NowaKategoriaComboBox.SelectedIndex == -1)
-            {
-                MessageBox.Show("Wybierz kategorię!");
-                return;
-            }
+            double cena = double.Parse(NowaCenaTextBox.Text);
+            int ilosc = int.Parse(NowaIloscTextBox.Text);
 
             Produkt produkt;
 
@@ -126,7 +122,7 @@ namespace KatalogWPF
             produkt.Nazwa = nazwa;
             produkt.Cena = cena;
             produkt.Ilosc = ilosc;
-            produkt.Kategoria = NowaKategoriaComboBox.Text;
+            produkt.Kategoria = kategoria;
 
             produkty.Add(produkt);
 

@@ -5,9 +5,12 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:KatalogWPF"
         mc:Ignorable="d"
-        Title="KatalogProduktów" Height="600" Width="800">
+        Title="Katalog produktów"
+        Height="650" Width="850"
+        MinHeight="500" MinWidth="800">
 
-    <Grid Margin="20">
+    <Grid Margin="15">
+
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
@@ -19,10 +22,11 @@
             <ColumnDefinition Width="300"/>
         </Grid.ColumnDefinitions>
 
-        <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
+        <TextBlock Grid.Row="0" Grid.ColumnSpan="2"
                    Text="Katalog produktów"
                    HorizontalAlignment="Center"
-                   FontSize="24" Margin="0,0,0,20"/>
+                   FontSize="24"
+                   Margin="0,10,0,20"/>
 
         <!-- Lista produktów -->
 
@@ -33,179 +37,331 @@
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="{Binding Nazwa}" Width="220"/>
-                        <TextBlock Text="{Binding Kategoria}" Width="120"/>
-                        <TextBlock Text="{Binding Cena, StringFormat={}{0:F2} zł}" Width="100"/>
+
+                        <TextBlock Text="{Binding Nazwa}"
+                                   Width="180"
+                                   FontWeight="Bold"/>
+
+                        <TextBlock Text="{Binding Kategoria}"
+                                   Width="100"/>
+
+                        <TextBlock Text="{Binding Ilosc, StringFormat={}Ilość: {0}}"
+                                   Width="70"/>
+
+                        <TextBlock Text="{Binding Cena, StringFormat={}{0:F2} zł}"
+                                   Width="100"/>
+
                     </StackPanel>
                 </DataTemplate>
             </ListBox.ItemTemplate>
-        </ListBox>
-        
 
-        <!-- Prawy panel z przewijaniem -->
+        </ListBox>
+
+        <!-- Prawy panel -->
 
         <ScrollViewer Grid.Row="1" Grid.Column="1"
                       VerticalScrollBarVisibility="Auto"
                       HorizontalScrollBarVisibility="Disabled"
-                      Margin="20,0,0,0">
+                      Margin="15,0,0,0">
 
             <StackPanel>
 
-                <!-- Szczegóły zamówienia -->
+                <!-- Szczegóły produktu -->
 
-                <StackPanel DataContext="{Binding SelectedItem, ElementName=ProduktyListBox}">
+                <GroupBox Header="Szczegóły produktu"
+                          Padding="5"
+                          Margin="0,0,0,10"
+                          MinHeight="200">
 
-                    <TextBlock Text="Szczegóły zamówienia"
-                               FontSize="14"
-                               Margin="0,10,0,5"
-                               FontWeight="Bold"/>
+                    <StackPanel DataContext="{Binding SelectedItem, ElementName=ProduktyListBox}">
 
-                    <TextBlock Text="Nazwa:" FontSize="12"/>
-                    <TextBox x:Name="NazwaTextBox"
-                             Text="{Binding Nazwa}"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
 
-                    <TextBlock Text="Cena:" FontSize="12"/>
-                    <TextBox x:Name="CenaTextBox"
-                             Text="{Binding Cena, StringFormat={}{0:F2}}"/>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
 
-                    <TextBlock Text="Kategoria:" FontSize="12"/>
+                            <TextBlock Grid.Row="0"
+                                       Text="Nazwa:"
+                                       VerticalAlignment="Center"/>
 
-                    <ComboBox x:Name="KategoriaComboBox"
-                              SelectedValuePath="Content"
-                              SelectedValue="{Binding Kategoria}">
-                        <ComboBoxItem Content="Elektronika"/>
-                        <ComboBoxItem Content="Odzież"/>
-                        <ComboBoxItem Content="Jedzenie"/>
-                        <ComboBoxItem Content="Usługi"/>
-                    </ComboBox>
+                            <TextBox Grid.Row="0" Grid.Column="1"
+                                     x:Name="NazwaTextBox"
+                                     Text="{Binding Nazwa}"
+                                     Margin="0,2"/>
 
-                    <CheckBox x:Name="PromocjaCheckBox"
-                              Content="Promocja"
-                              IsChecked="{Binding Promocja}"/>
+                            <TextBlock Grid.Row="1"
+                                       Text="Cena (zł):"
+                                       VerticalAlignment="Center"/>
 
-                    <TextBlock Text="Data dostawy:" FontSize="12"/>
+                            <TextBox Grid.Row="1" Grid.Column="1"
+                                     x:Name="CenaTextBox"
+                                     Text="{Binding Cena, StringFormat={}{0:F2}}"
+                                     Margin="0,2"/>
 
-                    <DatePicker x:Name="DataDostawyDatePicker"
-                                SelectedDate="{Binding DataDostawy}"/>
+                            <TextBlock Grid.Row="2"
+                                       Text="Ilość:"
+                                       VerticalAlignment="Center"/>
 
-                    <TextBlock Text="Sposób dostawy:" FontSize="12"/>
+                            <TextBox Grid.Row="2" Grid.Column="1"
+                                     x:Name="IloscTextBox"
+                                     Text="{Binding Ilosc}"
+                                     Margin="0,2"/>
 
-                    <RadioButton x:Name="DostawaKurierRadioButton"
-                                 Content="Kurier"
-                                 GroupName="SposobDostawy"/>
+                            <TextBlock Grid.Row="3"
+                                       Text="Kategoria:"
+                                       VerticalAlignment="Center"/>
 
-                    <RadioButton x:Name="DostawaPocztaRadioButton"
-                                 Content="Poczta"
-                                 GroupName="SposobDostawy"/>
+                            <ComboBox Grid.Row="3" Grid.Column="1"
+                                      x:Name="KategoriaComboBox"
+                                      SelectedValuePath="Content"
+                                      SelectedValue="{Binding Kategoria}"
+                                      Margin="0,2">
 
-                    <!-- Kolor akcesorium -->
+                                <ComboBoxItem Content="Elektronika"/>
+                                <ComboBoxItem Content="Odzież"/>
+                                <ComboBoxItem Content="Jedzenie"/>
+                                <ComboBoxItem Content="Usługi"/>
 
-                    <StackPanel x:Name="KolorStackPanel"
-                                Visibility="Collapsed">
+                            </ComboBox>
 
-                        <TextBlock Text="Kolor:" FontSize="12"/>
-                        <TextBox x:Name="KolorTextBox"/>
+                            <CheckBox Grid.Row="4" Grid.Column="1"
+                                      x:Name="PromocjaCheckBox"
+                                      Content="Promocja"
+                                      IsChecked="{Binding Promocja}"
+                                      Margin="0,5"/>
+
+                        </Grid>
+
+                        <!-- Kolor akcesorium -->
+
+                        <StackPanel x:Name="KolorStackPanel"
+                                    Visibility="Collapsed">
+
+                            <Grid Margin="0,2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="100"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="Kolor:"/>
+
+                                <TextBox Grid.Column="1"
+                                         x:Name="KolorTextBox"/>
+
+                            </Grid>
+
+                        </StackPanel>
+
+                        <!-- Producent podzespołu -->
+
+                        <StackPanel x:Name="ProducentStackPanel"
+                                    Visibility="Collapsed">
+
+                            <Grid Margin="0,2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="100"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="Producent:"/>
+
+                                <TextBox Grid.Column="1"
+                                         x:Name="ProducentTextBox"/>
+
+                            </Grid>
+
+                        </StackPanel>
+
+                        <TextBlock Text="{Binding OpisProduktu}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,5"/>
 
                     </StackPanel>
-                    <StackPanel
-                        x:Name="ProducentStackPanel"
-                        Visibility="Collapsed">
-                        <TextBlock Text="Producent:" FontSize="12"/>
-                        <TextBox x:Name="ProducentTextBox"/>
-                    </StackPanel>
-                    <!-- Wartości tylko do odczytu -->
 
-                    <TextBlock Text="{Binding WartoscMagazynu, StringFormat=Wartość magazynu: {0:F2}zł}"
-                               FontSize="12"/>
-
-                    <TextBlock Text="{Binding OpisProduktu}"
-                               TextWrapping="Wrap"/>
-
-                </StackPanel>
+                </GroupBox>
 
                 <!-- Nowy produkt -->
 
-                <TextBlock Text="Nowy produkt"
-                           FontSize="14"
-                           Margin="0,5,0,5"
-                           FontWeight="Bold"/>
+                <GroupBox Header="Nowy produkt"
+                          Padding="5">
 
-                <TextBlock Text="Typ produktu:" FontSize="12"/>
-                
-             <RadioButton x:Name="NowyRodzajRadioButtonProdukt"
-             Content="Produkt"
-             GroupName="RodzajProduktu"
-             Checked="RodzajProduktu_Checked"
-             IsChecked="True"/>
-                <RadioButton x:Name="NowyRodzajRadioButtonPodzespol"
-             Content="Podzespół"
-             GroupName="RodzajProduktu"
-             Checked="RodzajProduktu_Checked"/>
+                    <StackPanel>
 
-                <RadioButton x:Name="NowyRodzajRadioButtonAkcesorium"
-             Content="Akcesorium"
-             GroupName="RodzajProduktu"
-             Checked="RodzajProduktu_Checked"/>
+                        <Grid>
 
-                <RadioButton x:Name="NowyRodzajRadioButtonUsluga"
-             Content="Usługa"
-             GroupName="RodzajProduktu"
-             Checked="RodzajProduktu_Checked"/>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
 
-                <TextBlock Text="Nazwa:"/>
-                <TextBox x:Name="NowaNazwaTextBox"/>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
 
-                <TextBlock Text="Cena:"/>
-                <TextBox x:Name="NowaCenaTextBox"/>
+                            <TextBlock Grid.Row="0"
+                                       Text="Rodzaj:"/>
 
-                <TextBlock Text="Ilość:"/>
-                <TextBox x:Name="NowaIloscTextBox"/>
+                            <StackPanel Grid.Row="0"
+                                        Grid.Column="1"
+                                        Margin="0,0,0,5">
 
-                <TextBlock Text="Kategoria:"/>
+                                <RadioButton x:Name="NowyRodzajRadioButtonProdukt"
+                                             Content="Produkt"
+                                             GroupName="RodzajProduktu"
+                                             Checked="RodzajProduktu_Checked"
+                                             IsChecked="True"/>
 
-                <ComboBox x:Name="NowaKategoriaComboBox">
-                    <ComboBoxItem Content="Elektronika"/>
-                    <ComboBoxItem Content="Odzież"/>
-                    <ComboBoxItem Content="Jedzenie"/>
-                    <ComboBoxItem Content="Usługi"/>
-                </ComboBox>
-                
-                <StackPanel x:Name="NowyProducentStackPanel" Visibility="Collapsed">
-                    <TextBlock Text="Producent:"/>
-                    <TextBox x:Name="NowyProducentTextBox"/>
-                </StackPanel>
+                                <RadioButton x:Name="NowyRodzajRadioButtonPodzespol"
+                                             Content="Podzespół"
+                                             GroupName="RodzajProduktu"
+                                             Checked="RodzajProduktu_Checked"/>
 
-                <StackPanel x:Name="NowyKolorStackPanel"  Visibility="Collapsed">
-                    <TextBlock Text="Kolor:"/>
-                    <TextBox x:Name="NowyKolorTextBox"/>
-                </StackPanel>
-                <Button x:Name="DodajProduktButton"
-                        Content="Dodaj produkt"
-                        Margin="0,10,0,0"
-                        Click="DodajProduktButton_Click"/>
-                <Button x:Name="UsunButton"
-                    Content="Usuń zaznaczony"
-                    Margin="0,10,0,0"
-                    Click="UsunButton_Click"/>
+                                <RadioButton x:Name="NowyRodzajRadioButtonAkcesorium"
+                                             Content="Akcesorium"
+                                             GroupName="RodzajProduktu"
+                                             Checked="RodzajProduktu_Checked"/>
+
+                                <RadioButton x:Name="NowyRodzajRadioButtonUsluga"
+                                             Content="Usługa"
+                                             GroupName="RodzajProduktu"
+                                             Checked="RodzajProduktu_Checked"/>
+
+                            </StackPanel>
+
+                            <TextBlock Grid.Row="1"
+                                       Text="Nazwa:"
+                                       VerticalAlignment="Center"/>
+
+                            <TextBox Grid.Row="1" Grid.Column="1"
+                                     x:Name="NowaNazwaTextBox"
+                                     Margin="0,2"/>
+
+                            <TextBlock Grid.Row="2"
+                                       Text="Cena (zł):"
+                                       VerticalAlignment="Center"/>
+
+                            <TextBox Grid.Row="2" Grid.Column="1"
+                                     x:Name="NowaCenaTextBox"
+                                     Margin="0,2"/>
+
+                            <TextBlock Grid.Row="3"
+                                       Text="Ilość:"
+                                       VerticalAlignment="Center"/>
+
+                            <TextBox Grid.Row="3" Grid.Column="1"
+                                     x:Name="NowaIloscTextBox"
+                                     Margin="0,2"/>
+
+                            <TextBlock Grid.Row="4"
+                                       Text="Kategoria:"
+                                       VerticalAlignment="Center"/>
+
+                            <ComboBox Grid.Row="4" Grid.Column="1"
+                                      x:Name="NowaKategoriaComboBox"
+                                      Margin="0,2">
+
+                                <ComboBoxItem Content="Elektronika"/>
+                                <ComboBoxItem Content="Odzież"/>
+                                <ComboBoxItem Content="Jedzenie"/>
+                                <ComboBoxItem Content="Usługi"/>
+
+                            </ComboBox>
+
+                        </Grid>
+
+                        <!-- Producent nowego produktu -->
+
+                        <StackPanel x:Name="NowyProducentStackPanel"
+                                    Visibility="Collapsed">
+
+                            <Grid Margin="0,2">
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="100"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="Producent:"/>
+
+                                <TextBox Grid.Column="1"
+                                         x:Name="NowyProducentTextBox"/>
+
+                            </Grid>
+
+                        </StackPanel>
+
+                        <!-- Kolor nowego produktu -->
+
+                        <StackPanel x:Name="NowyKolorStackPanel"
+                                    Visibility="Collapsed">
+
+                            <Grid Margin="0,2">
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="100"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="Kolor:"/>
+
+                                <TextBox Grid.Column="1"
+                                         x:Name="NowyKolorTextBox"/>
+
+                            </Grid>
+
+                        </StackPanel>
+
+                        <Button x:Name="DodajProduktButton"
+                                Content="Dodaj produkt"
+                                Margin="0,8,0,0"
+                                Click="DodajProduktButton_Click"/>
+
+                        <Button x:Name="UsunButton"
+                                Content="Usuń zaznaczony"
+                                Margin="0,5,0,0"
+                                Click="UsunButton_Click"/>
+
+                    </StackPanel>
+
+                </GroupBox>
 
             </StackPanel>
+
         </ScrollViewer>
 
         <!-- Dolne podsumowanie -->
 
-        <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+        <StackPanel Grid.Row="2"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
                     Orientation="Horizontal"
-                    Margin="20,0,0,0">
+                    Margin="10,5,0,0">
 
             <TextBlock Text="Produktów: "/>
 
-            <TextBlock x:Name="LiczbaProduktowTextBlock"/>
+            <TextBlock x:Name="LiczbaProduktowTextBlock"
+                       FontWeight="Bold"/>
 
-            <TextBlock Text=" | Wartość magazynu: "
-                       FontSize="12"/>
+            <TextBlock Text=" | Wartość magazynu: "/>
 
-            <TextBlock x:Name="WartoscProduktowTextBlock"/>
+            <TextBlock x:Name="WartoscProduktowTextBlock"
+                       FontWeight="Bold"/>
 
         </StackPanel>
+
     </Grid>
+
 </Window>

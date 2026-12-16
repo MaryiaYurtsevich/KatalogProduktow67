@@ -270,6 +270,92 @@ namespace TestProject1
 
             Assert.AreEqual(0.0, wartosc);
         }
+        [TestMethod]
+        public void Walidator_PoprawneDane()
+        {
+            // Arrange
+            string nazwa = "Myszka";
+            string cena = "50";
+            string ilosc = "10";
+            string kategoria = "Elektronika";
+
+            // Act
+            string? wynik = WalidatorProduktu.Sprawdz(
+                nazwa, cena, ilosc, kategoria);
+
+            // Assert
+            Assert.IsNull(wynik);
+        }
+
+        [TestMethod]
+        public void Walidator_PustaNazwa()
+        {
+            // Arrange
+            string nazwa = "";
+
+            // Act
+            string? wynik = WalidatorProduktu.Sprawdz(
+                nazwa, "50", "10", "Elektronika");
+
+            // Assert
+            Assert.AreEqual("Podaj nazwę produktu.", wynik);
+        }
+
+        [TestMethod]
+        public void Walidator_NiepoprawnaCena()
+        {
+            // Arrange
+            string cena = "abc";
+
+            // Act
+            string? wynik = WalidatorProduktu.Sprawdz(
+                "Myszka", cena, "10", "Elektronika");
+
+            // Assert
+            Assert.AreEqual("Cena musi być liczbą dodatnią.", wynik);
+        }
+
+        [TestMethod]
+        public void Walidator_UjemnaIlosc()
+        {
+            // Arrange
+            string ilosc = "-1";
+
+            // Act
+            string? wynik = WalidatorProduktu.Sprawdz(
+                "Myszka", "50", ilosc, "Elektronika");
+
+            // Assert
+            Assert.AreEqual("Ilość musi być liczbą nieujemną.", wynik);
+        }
+
+        [TestMethod]
+        public void Walidator_UjemnaCena()
+        {
+            // Arrange
+            string cena = "-5";
+
+            // Act
+            string? wynik = WalidatorProduktu.Sprawdz(
+                "Myszka", cena, "10", "Elektronika");
+
+            // Assert
+            Assert.AreEqual("Cena musi być liczbą dodatnią.", wynik);
+        }
+
+        [TestMethod]
+        public void Walidator_BrakKategorii()
+        {
+            // Arrange
+            string kategoria = "";
+
+            // Act
+            string? wynik = WalidatorProduktu.Sprawdz(
+                "Myszka", "50", "10", kategoria);
+
+            // Assert
+            Assert.AreEqual("Proszę wybrać kategorię.", wynik);
+        }
 
     }
 }
