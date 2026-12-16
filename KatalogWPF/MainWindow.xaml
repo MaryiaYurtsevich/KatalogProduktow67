@@ -132,11 +132,11 @@
 
                 <TextBlock Text="Typ produktu:" FontSize="12"/>
                 
-                
-                <RadioButton x:Name="NowyProduktElektronikaRadioButton"
-                             Content="Elektronika"
-                             GroupName="NowyTypProduktu"
-                             Checked="NowyProduktTypRadioButton_Checked"/>
+             <RadioButton x:Name="NowyRodzajRadioButtonProdukt"
+             Content="Produkt"
+             GroupName="RodzajProduktu"
+             Checked="RodzajProduktu_Checked"
+             IsChecked="True"/>
                 <RadioButton x:Name="NowyRodzajRadioButtonPodzespol"
              Content="Podzespół"
              GroupName="RodzajProduktu"

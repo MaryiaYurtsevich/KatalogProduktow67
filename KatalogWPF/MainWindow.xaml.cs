@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -135,9 +136,8 @@ namespace KatalogWPF
         private void OdswiezPodsumowanie()
         {
             LiczbaProduktowTextBlock.Text = produkty.Count.ToString();
-
             WartoscProduktowTextBlock.Text =
-                produkty.Sum(p => p.Cena * p.Ilosc).ToString("F2") + " zł";
+                Magazyn.WartoscMagazynu(produkty).ToString("F2") + " zł";
         }
         private void WyczyscFormularz()
         {
