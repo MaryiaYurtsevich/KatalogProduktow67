@@ -11,16 +11,25 @@
 
     <Grid Margin="15">
 
+        <!-- Podział okna na nagłówek, część główną i stopkę.
+             Auto dopasowuje wysokość do zawartości,
+             a * zajmuje pozostałe miejsce. -->
+
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
+        <!-- Lewa kolumna zawiera listę produktów,
+             prawa kolumna ma stałą szerokość 300. -->
+
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="300"/>
         </Grid.ColumnDefinitions>
+
+        <!-- Nagłówek zajmuje obie kolumny dzięki ColumnSpan. -->
 
         <TextBlock Grid.Row="0" Grid.ColumnSpan="2"
                    Text="Katalog produktów"
@@ -28,11 +37,15 @@
                    FontSize="24"
                    Margin="0,10,0,20"/>
 
-        <!-- Lista produktów -->
+        <!-- Lista produktów.
+             SelectionChanged wywołuje metodę po zmianie zaznaczenia. -->
 
         <ListBox Grid.Row="1" Grid.Column="0"
                  x:Name="ProduktyListBox"
                  SelectionChanged="ProduktyListBox_SelectionChanged">
+
+            <!-- DataTemplate określa wygląd każdego produktu na liście.
+                 Binding pobiera wartości właściwości obiektu Produkt. -->
 
             <ListBox.ItemTemplate>
                 <DataTemplate>
@@ -48,6 +61,8 @@
                         <TextBlock Text="{Binding Ilosc, StringFormat={}Ilość: {0}}"
                                    Width="70"/>
 
+                        <!-- F2 wyświetla cenę z dwoma miejscami po przecinku. -->
+
                         <TextBlock Text="{Binding Cena, StringFormat={}{0:F2} zł}"
                                    Width="100"/>
 
@@ -57,7 +72,8 @@
 
         </ListBox>
 
-        <!-- Prawy panel -->
+        <!-- ScrollViewer pozwala przewijać prawy panel,
+             gdy jego zawartość nie mieści się w oknie. -->
 
         <ScrollViewer Grid.Row="1" Grid.Column="1"
                       VerticalScrollBarVisibility="Auto"
@@ -66,16 +82,24 @@
 
             <StackPanel>
 
-                <!-- Szczegóły produktu -->
+                <!-- GroupBox oddziela szczegóły produktu
+                     od formularza dodawania. -->
 
                 <GroupBox Header="Szczegóły produktu"
                           Padding="5"
                           Margin="0,0,0,10"
                           MinHeight="200">
 
+                    <!-- DataContext wskazuje zaznaczony produkt z ListBox.
+                         Dzięki temu Binding pobiera dane tego produktu. -->
+
                     <StackPanel DataContext="{Binding SelectedItem, ElementName=ProduktyListBox}">
 
                         <Grid>
+
+                            <!-- Pierwsza kolumna zawiera etykiety,
+                                 druga pola do edycji danych. -->
+
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="100"/>
                                 <ColumnDefinition Width="*"/>
@@ -120,6 +144,9 @@
                                        Text="Kategoria:"
                                        VerticalAlignment="Center"/>
 
+                            <!-- SelectedValuePath pozwala pobrać tekst
+                                 wybranej kategorii z właściwości Content. -->
+
                             <ComboBox Grid.Row="3" Grid.Column="1"
                                       x:Name="KategoriaComboBox"
                                       SelectedValuePath="Content"
@@ -133,6 +160,8 @@
 
                             </ComboBox>
 
+                            <!-- CheckBox jest powiązany z właściwością bool Promocja. -->
+
                             <CheckBox Grid.Row="4" Grid.Column="1"
                                       x:Name="PromocjaCheckBox"
                                       Content="Promocja"
@@ -141,7 +170,8 @@
 
                         </Grid>
 
-                        <!-- Kolor akcesorium -->
+                        <!-- Pole koloru jest widoczne tylko dla akcesorium.
+                             Collapsed ukrywa element i nie zajmuje miejsca. -->
 
                         <StackPanel x:Name="KolorStackPanel"
                                     Visibility="Collapsed">
@@ -161,7 +191,8 @@
 
                         </StackPanel>
 
-                        <!-- Producent podzespołu -->
+                        <!-- Pole producenta jest widoczne tylko dla podzespołu.
+                             Widoczność ustawiamy w kodzie C#. -->
 
                         <StackPanel x:Name="ProducentStackPanel"
                                     Visibility="Collapsed">
@@ -181,6 +212,9 @@
 
                         </StackPanel>
 
+                        <!-- Opis zależy od rodzaju produktu.
+                             TextWrapping pozwala zawijać długi tekst. -->
+
                         <TextBlock Text="{Binding OpisProduktu}"
                                    TextWrapping="Wrap"
                                    Margin="0,5"/>
@@ -189,7 +223,9 @@
 
                 </GroupBox>
 
-                <!-- Nowy produkt -->
+                <!-- Formularz dodawania nowego produktu.
+                     Pola nie mają Binding, ponieważ ich wartości
+                     odczytujemy w metodzie DodajProduktButton_Click. -->
 
                 <GroupBox Header="Nowy produkt"
                           Padding="5">
@@ -218,6 +254,13 @@
                                         Grid.Column="1"
                                         Margin="0,0,0,5">
 
+                                <!-- Wspólny GroupName pozwala zaznaczyć
+                                     tylko jeden rodzaj produktu.
+                                     Checked wywołuje metodę zmieniającą
+                                     widoczność dodatkowych pól. -->
+
+                                <!-- Produkt jest domyślnie zaznaczony. -->
+
                                 <RadioButton x:Name="NowyRodzajRadioButtonProdukt"
                                              Content="Produkt"
                                              GroupName="RodzajProduktu"
@@ -240,6 +283,9 @@
                                              Checked="RodzajProduktu_Checked"/>
 
                             </StackPanel>
+
+                            <!-- Podstawowe dane nowego produktu.
+                                 Poprawność danych sprawdza WalidatorProduktu. -->
 
                             <TextBlock Grid.Row="1"
                                        Text="Nazwa:"
@@ -282,7 +328,8 @@
 
                         </Grid>
 
-                        <!-- Producent nowego produktu -->
+                        <!-- Dodatkowe pole producenta pojawia się
+                             po wybraniu rodzaju Podzespół. -->
 
                         <StackPanel x:Name="NowyProducentStackPanel"
                                     Visibility="Collapsed">
@@ -303,7 +350,8 @@
 
                         </StackPanel>
 
-                        <!-- Kolor nowego produktu -->
+                        <!-- Dodatkowe pole koloru pojawia się
+                             po wybraniu rodzaju Akcesorium. -->
 
                         <StackPanel x:Name="NowyKolorStackPanel"
                                     Visibility="Collapsed">
@@ -324,10 +372,16 @@
 
                         </StackPanel>
 
+                        <!-- Przycisk wywołuje metodę sprawdzającą dane
+                             i dodającą nowy produkt do kolekcji. -->
+
                         <Button x:Name="DodajProduktButton"
                                 Content="Dodaj produkt"
                                 Margin="0,8,0,0"
                                 Click="DodajProduktButton_Click"/>
+
+                        <!-- Usunięcie zaznaczonego produktu
+                             wymaga potwierdzenia przez użytkownika. -->
 
                         <Button x:Name="UsunButton"
                                 Content="Usuń zaznaczony"
@@ -342,7 +396,9 @@
 
         </ScrollViewer>
 
-        <!-- Dolne podsumowanie -->
+        <!-- Dolne podsumowanie magazynu.
+             Wartości są aktualizowane przez OdswiezPodsumowanie()
+             po dodaniu lub usunięciu produktu. -->
 
         <StackPanel Grid.Row="2"
                     Grid.Column="0"
@@ -350,10 +406,16 @@
                     Orientation="Horizontal"
                     Margin="10,5,0,0">
 
+            <!-- Liczba wszystkich obiektów na liście. -->
+
             <TextBlock Text="Produktów: "/>
 
             <TextBlock x:Name="LiczbaProduktowTextBlock"
                        FontWeight="Bold"/>
+
+            <!-- Suma wartości magazynowych produktów,
+                 obliczana na podstawie ceny i ilości.
+                 Usługi nie mają wartości magazynowej. -->
 
             <TextBlock Text=" | Wartość magazynu: "/>
 
