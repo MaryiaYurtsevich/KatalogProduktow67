@@ -152,6 +152,28 @@ namespace KatalogWPF
             NowaNazwaTextBox.Focus();
         }
 
+        // ObservableCollection informuje ListBox o zmianach,
+        // dlatego lista odświeża się automatycznie.
+        private void UsunButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (ProduktyListBox.SelectedItem is not Produkt wybrany)
+            {
+                MessageBox.Show("Najpierw zaznacz produkt na liście.");
+                return;
+            }
+
+            var odp = MessageBox.Show(
+                $"Usunąć „{wybrany.Nazwa}”?",
+                "Potwierdź",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+
+            if (odp == MessageBoxResult.Yes)
+            {
+                produkty.Remove(wybrany);
+                OdswiezPodsumowanie();
+            }
+        }
 
         private void RodzajProduktu_Checked(object sender, RoutedEventArgs e)
         {
